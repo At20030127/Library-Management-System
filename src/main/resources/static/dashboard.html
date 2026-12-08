@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+
+<body >
+
+    <div class="dashboard-container">
+
+        <h1>Library Management System</h1>
+
+        <h2>Welcome to Dashboard</h2>
+        <p id="welcomeUser"></p>
+        <hr>	
+
+        <hr>
+
+        <!-- Book Management -->
+
+        <h2>Add New Book</h2>
+
+        <form id="addBookForm"
+              onsubmit="addBook(event); return false;">
+
+            <label>Book Title:</label>
+            <input type="text" id="bookTitle" required>
+            <br>
+
+            <label>ISBN:</label>
+            <input type="text" id="bookIsbn" required>
+            <br>
+
+            <label>Category ID:</label>
+            <input type="number" id="categoryId" required>
+            <br>
+
+            <label>Author IDs:</label>
+            <input type="text" id="authorIds"
+                   placeholder="Example: 1,2" required>
+                   <br>
+
+            <label>Total Copies:</label>
+            <input type="number" id="totalCopies" min="1" required>
+            <br>
+
+            <button type="submit">Add Book</button>
+
+        </form>
+
+        <hr>
+        <hr>
+
+        <h2>Library Books</h2>
+
+        <input type="text" id="searchTitle"
+               placeholder="Search books by title">
+
+        <button onclick="searchBooks()">Search</button>
+
+        <button onclick="loadBooks()">View All Books</button>
+
+        <div id="booksContainer">
+            <!-- Books will be displayed here -->
+        </div>
+
+        <!-- Pagination -->
+
+        <div id="pagination">
+
+            <button onclick="previousPage()">Previous</button>
+
+            <span id="pageInfo">Page 1</span>
+
+            <button onclick="nextPage()">Next</button>
+
+        </div>
+
+        <hr>
+
+        <!-- Category Management -->
+
+        <h2>Category Management</h2>
+
+        <h3>Add New Category</h3>
+
+        <form id="addCategoryForm"
+              onsubmit="addCategory(event); return false;">
+
+            <label>Category Name:</label>
+
+            <input type="text"
+                   id="categoryName"
+                   placeholder="Enter category name"
+                   required>
+
+            <button type="submit">Add Category</button>
+
+        </form>
+
+        <hr>
+
+        <h3>All Categories</h3>
+
+        <button onclick="loadCategories()">
+            View All Categories
+        </button>
+
+        <div id="categoriesContainer">
+            <!-- Categories will be displayed here -->
+        </div>
+
+        <hr>
+        
+        
+        
+        <hr>
+
+<!-- Author Management -->
+<h2>Author Management</h2>
+
+<h3>Add New Author</h3>
+
+<form id="addAuthorForm" onsubmit="addAuthor(event); return false;">
+
+    <label>Author Name:</label>
+
+    <input
+        type="text"
+        id="authorName"
+        placeholder="Enter author name"
+        required
+    >
+
+    <button type="submit">Add Author</button>
+
+</form>
+
+<hr>
+
+<h3>All Authors</h3>
+
+<button onclick="loadAuthors()">View All Authors</button>
+
+<div id="authorsContainer">
+    <!-- Authors will be displayed here -->
+</div>
+
+<hr>
+
+
+<hr>
+
+<!-- Member Management -->
+<h2>Member Management</h2>
+
+<h3>All Members</h3>
+
+<input
+    type="text"
+    id="searchMemberName"
+    placeholder="Search members by name"
+>
+
+<button onclick="searchMembers()">Search</button>
+
+<button onclick="loadMembers()">View All Members</button>
+
+<div id="membersContainer">
+    <!-- Members will be displayed here -->
+</div>
+
+<div id="memberPagination">
+    <button onclick="previousMemberPage()">Previous</button>
+
+    <span id="memberPageInfo">Page 1</span>
+
+    <button onclick="nextMemberPage()">Next</button>
+</div>
+
+<hr>
+
+
+
+<hr>
+
+<!-- Borrowing Management -->
+
+<h2>Borrowing Management</h2>
+
+
+<h3>Issue Book</h3>
+
+<form id="issueBookForm" onsubmit="issueBook(event)">
+
+    <select id="borrowMemberId" required>
+        <option value="">Select Member</option>
+    </select>
+
+    <select id="borrowBookId" required>
+        <option value="">Select Book</option>
+    </select>
+
+    <button type="submit">Issue Book</button>
+
+</form>
+
+
+<hr>
+
+<h3>Borrowing Records</h3>
+
+<input
+    type="number"
+    id="searchBorrowMemberId"
+    placeholder="Enter Member ID"
+>
+
+<button onclick="loadMemberBorrowings()">
+    Search Borrowings
+</button>
+
+<button onclick="loadOverdueBorrowings()">
+    View Overdue Books
+</button>
+
+<div id="borrowingsContainer">
+    <!-- Borrowing records will appear here -->
+</div>
+
+<div id="borrowPagination">
+
+    <button onclick="previousBorrowPage()">Previous</button>
+
+    <span id="borrowPageInfo">Page 1</span>
+
+    <button onclick="nextBorrowPage()">Next</button>
+
+</div>
+
+<hr>
+
+
+
+
+
+        <!-- Logout -->
+
+        <button onclick="logoutUser()">Logout</button>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+
+</body>
+</html>
